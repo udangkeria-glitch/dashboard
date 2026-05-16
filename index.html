@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lobster Farm Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0b1d2a;
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            color: #00d4ff;
+        }
+
+        .card {
+            display: inline-block;
+            background: #132f44;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 15px;
+            width: 180px;
+        }
+
+        .value {
+            font-size: 28px;
+            color: #00ffcc;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            border: none;
+            background: #00d4ff;
+            color: black;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🦞 Lobster Farm Dashboard</h1>
+
+<div class="card">
+    <h3>Temperature</h3>
+    <div class="value" id="temp">--</div>
+</div>
+
+<div class="card">
+    <h3>pH</h3>
+    <div class="value" id="ph">--</div>
+</div>
+
+<div class="card">
+    <h3>DO</h3>
+    <div class="value" id="do">--</div>
+</div>
+
+<div class="card">
+    <h3>Ammonia</h3>
+    <div class="value" id="ammonia">--</div>
+</div>
+
+<div class="card">
+    <h3>Salinity</h3>
+    <div class="value" id="salinity">--</div>
+</div>
+
+<br>
+
+<button onclick="loadData()">Refresh</button>
+
+<script>
+async function loadData() {
+    try {
+        const res = await fetch("http://YOUR_SERVER_IP:1880/api/lobster");
+        const data = await res.json();
+
+        document.getElementById("temp").innerText = data.temperature + " °C";
+        document.getElementById("ph").innerText = data.ph;
+        document.getElementById("do").innerText = data.do + " mg/L";
+        document.getElementById("ammonia").innerText = data.ammonia + " ppm";
+        document.getElementById("salinity").innerText = data.salinity + " ppt";
+
+    } catch (err) {
+        alert("Connection error");
+        console.error(err);
+    }
+}
+
+// auto refresh every 5 sec
+setInterval(loadData, 5000);
+
+</script>
+
+</body>
+</html>
